@@ -412,7 +412,8 @@ html[data-motion="on"].is-js .reveal {
 }
 
 /* The word that confirms the copy of an email address (src/scripts/site.ts), in the signal
-   color: it fades in while rising a little, then fades out. */
+   color: it rises at one steady pace for its whole life, fading in quickly, held long enough
+   to be read, then fading out on its way, about 0.9 s in all. */
 .copied {
   position: absolute;
   z-index: var(--z-copied);
@@ -420,28 +421,23 @@ html[data-motion="on"].is-js .reveal {
   font: var(--text-weight) var(--size-ui) / 1 var(--font-text);
   white-space: nowrap;
   pointer-events: none;
-  animation: copied 1.6s ease forwards;
+  animation: copied 0.9s linear forwards;
 }
 
 @keyframes copied {
   0% {
     opacity: 0;
-    transform: translate(-50%, 6px);
+    transform: translate(-50%, 4px);
   }
 
-  18% {
+  13%,
+  61% {
     opacity: 1;
-    transform: translate(-50%, 0);
-  }
-
-  72% {
-    opacity: 1;
-    transform: translate(-50%, -3px);
   }
 
   100% {
     opacity: 0;
-    transform: translate(-50%, -10px);
+    transform: translate(-50%, -12px);
   }
 }
 
@@ -456,8 +452,8 @@ html[data-motion="off"] .copied {
     transform: translate(-50%, 0);
   }
 
-  15%,
-  75% {
+  13%,
+  61% {
     opacity: 1;
     transform: translate(-50%, 0);
   }
