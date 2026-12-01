@@ -12,6 +12,8 @@ What is noted and not being done: an evolving list, read when the next work is c
 ## Edge cases
 
 - **Touch screens with a mouse too** (`pointer: coarse` mixed with a fine pointer): check the flip of the domain cards and the magnetic buttons. Noted on 2026-10-28.
+- **« Copiée » announced again on a second click**: `src/scripts/site.ts` empties the `aria-live` region and fills it with the same text in the same task, so some screen readers may stay silent on a second click of an email address. Test with a screen reader (Orca, NVDA, VoiceOver); if it stays silent, fill the region after a short `setTimeout`. From the code review of `fix/copied-timing`. Noted on 2026-12-01.
+- **Manrope served in two versions by Google Fonts**: on 2026-12-01 the CI of PR #58 got another Manrope file than the one measured in `src/data/manrope-800.json` (`npm run check:overflow` failed, then passed on a second run; a build without cache on the owner's computer still gets the measured file). The deployment builds without this check, so it may ship a Manrope whose metrics differ from the measured ones, and the large titles would be sized a little off. Once Google serves only the new file, run `npm run build && npm run fonts:metrics`; to stop depending on it, keep the font file in the repository (a local font provider) instead of downloading it at each build. Noted on 2026-12-01.
 
 ## Features
 

@@ -87,8 +87,10 @@ backToTop.addEventListener("click", () => {
 // ── Contact links ─────────────────────────────────────────────────────────────────────
 // A click on an email address copies it, with a small orange « Copiée », since many visitors
 // have no mail application set up on their computer; a screen reader hears it too. If the copy
-// fails, the link opens the mail application, as it does without JavaScript.
+// fails, the link opens the mail application, as it does without JavaScript. A new click
+// replaces the word still shown rather than piling a second one over it.
 const announcer = byId("announcer");
+let badge: HTMLSpanElement | undefined;
 
 async function copyText(text: string) {
   try {
@@ -110,7 +112,8 @@ document.addEventListener("click", async (event) => {
     return;
   }
   const box = link.getBoundingClientRect();
-  const badge = Object.assign(document.createElement("span"), {
+  badge?.remove();
+  badge = Object.assign(document.createElement("span"), {
     className: "copied",
     textContent: announcer.dataset.copied ?? "",
   });
@@ -119,7 +122,9 @@ document.addEventListener("click", async (event) => {
     left: `${box.left + box.width / 2 + scrollX}px`,
     top: `${box.top + scrollY - 22}px`,
   });
-  badge.addEventListener("animationend", () => badge.remove());
+  badge.addEventListener("animationend", (end) =>
+    (end.currentTarget as HTMLSpanElement).remove(),
+  );
   document.body.append(badge);
   announcer.textContent = "";
   announcer.textContent = announcer.dataset.announce ?? "";

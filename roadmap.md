@@ -37,4 +37,8 @@ Read only by the steps that need them:
 - [x] **14. Launch** (#45–#48): communication supports, site ready to share (404, French redirects, sitemap, Open Graph, GoatCounter), switch of `sylent.art` to GitHub Pages with HTTPS, publication on LinkedIn, Facebook and the Google Business Profile.
 - [x] **18. Retrospective** (#52, #53, #54): lessons in `process.md` and `design-journal.md`; [ts-astro-static-website-template](https://github.com/sylent-dev/ts-astro-static-website-template) ([#1](https://github.com/sylent-dev/ts-astro-static-website-template/pull/1), [#4](https://github.com/sylent-dev/ts-astro-static-website-template/pull/4)); [rust-cli-template](https://github.com/sylent-dev/rust-cli-template) ([#17](https://github.com/sylent-dev/rust-cli-template/pull/17), [#18](https://github.com/sylent-dev/rust-cli-template/pull/18)); the process as a toolbox around a backlog, with its diagram.
 
+### Since the launch
+
+- [x] **Fix: « Copiée »** ([#58](https://github.com/sylent-dev/sylent.art/pull/58)): the confirmation of a copied email address shortened to a steady rise of about 0.9 s, a new click replacing it.
+
 The steps may be split into sub-steps when a pull request grows too large. When no step is left, Claude Code proposes the next items of the backlog to the owner.
