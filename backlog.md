@@ -12,6 +12,7 @@ What is noted and not being done: an evolving list, read when the next work is c
 ## Edge cases
 
 - **Touch screens with a mouse too** (`pointer: coarse` mixed with a fine pointer): check the flip of the domain cards and the magnetic buttons. Noted on 2026-10-28.
+- **« Copiée » announced again on a second click**: `src/scripts/site.ts` empties the `aria-live` region and fills it with the same text in the same task, so some screen readers may stay silent on a second click of an email address. Test with a screen reader (Orca, NVDA, VoiceOver); if it stays silent, fill the region after a short `setTimeout`. From the code review of `fix/copied-timing`. Noted on 2026-12-01.
 
 ## Features
 
